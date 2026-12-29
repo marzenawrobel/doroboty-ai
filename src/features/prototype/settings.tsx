@@ -125,8 +125,13 @@ export function PrivacyPage() {
         </p>
         <p>
           Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. Aplikacja nie wysyła
-          ich do bazy, dostawcy AI ani systemu analitycznego. Plik eksportu zawiera cały lokalny
-          scenariusz, w tym notatki.
+          ich do bazy ani dostawcy AI. Jeśli skonfigurowano PostHog, aplikacja wysyła do PostHog
+          Cloud EU odsłony publicznych stron i kliknięcia publicznych linków oraz przycisków. Nie
+          wysyła treści formularzy, wyszukiwania, adresów URL ani danych lokalnych workspace’ów.
+          Nagrywanie sesji jest obecnie wyłączone w projekcie. Gdy zostanie włączone, tekst będzie
+          maskowany, a widoki wyboru osoby, aplikowania i workspace pozostaną zablokowane. Aplikacja
+          nie używa logowania ani profili PostHog. Zdarzenia są wysyłane w trybie cookieless. Plik
+          eksportu zawiera cały lokalny scenariusz, w tym notatki.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane

@@ -71,6 +71,7 @@ export function Shell() {
   const person = currentPerson(state);
   const { pathname } = useLocation();
   const workspace = pathname.startsWith("/app") && person;
+  const privateRoute = pathname.startsWith("/app") || pathname.startsWith("/aplikuj/") || pathname.startsWith("/auth/");
   const [menuAt, setMenuAt] = useState<string | null>(null);
   const main = useRef<HTMLElement>(null);
   const lastPath = useRef(pathname);
@@ -111,7 +112,10 @@ export function Shell() {
     </>
   );
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div
+      className={`min-h-dvh bg-background text-foreground ${privateRoute ? "ph-private ph-no-capture" : ""}`}
+      data-ph-no-autocapture={privateRoute ? "" : undefined}
+    >
       <a
         href="#main"
         className="skip-link"
