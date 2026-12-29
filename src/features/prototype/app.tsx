@@ -1,4 +1,6 @@
-import { HashRouter, Routes, Route, Navigate } from "react-router";
+import { useEffect, useRef } from "react";
+import { HashRouter, Routes, Route, Navigate, useLocation } from "react-router";
+import { capturePublicPageView } from "../../lib/analytics";
 import { PrototypeProvider } from "./store";
 import { Shell, NotFound } from "./shell";
 import HomePage from "./home";
@@ -17,6 +19,19 @@ import {
 import { EmployerJobs, EmployerJobEditor, CompanyEditor } from "./employer";
 import { SettingsPage, PrivacyPage } from "./settings";
 import { CasePage } from "./case";
+
+function AnalyticsPageView() {
+  const { pathname } = useLocation();
+  const lastPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    capturePublicPageView(pathname);
+  }, [pathname]);
+
+  return null;
+}
 function AppRoutes() {
   return (
     <Routes>
@@ -151,6 +166,7 @@ export function App() {
   return (
     <PrototypeProvider>
       <HashRouter>
+        <AnalyticsPageView />
         <AppRoutes />
       </HashRouter>
     </PrototypeProvider>
