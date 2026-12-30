@@ -40,6 +40,11 @@ if (projectKey) {
         return event;
       }
 
+      if (event.event === "home_all_jobs_clicked") {
+        event.properties = { page_name: "home" };
+        return event;
+      }
+
       if (event.event !== "$autocapture" || event.properties?.$event_type !== "click") return null;
       const path = window.location.hash.slice(1).split(/[?#]/, 1)[0] || "/";
       const pageName = publicPageName(path);
@@ -49,7 +54,7 @@ if (projectKey) {
       event.properties = {
         page_name: pageName,
         interaction_type: "click",
-        ...(action === "home_browse_jobs" ? { action } : {}),
+        ...(action === "home_browse_jobs" || action === "home_all_jobs" ? { action } : {}),
       };
       return event;
     },
@@ -59,8 +64,8 @@ if (projectKey) {
 const publicPageName = (pathname: string): string | null => {
   if (pathname === "/") return "home";
   if (pathname === "/oferty") return "job_list";
-  if (/^\/oferty\/[^/]+$/.test(pathname)) return "job_detail";
-  if (/^\/firmy\/[^/]+$/.test(pathname)) return "company_detail";
+  if (pathname.startsWith("/oferty/") && pathname.split("/").length === 3) return "job_detail";
+  if (pathname.startsWith("/firmy/") && pathname.split("/").length === 3) return "company_detail";
   if (pathname === "/metodologia") return "methodology";
   if (pathname === "/polityka-prywatnosci") return "privacy";
   return null;
@@ -71,4 +76,9 @@ export function capturePublicPageView(pathname: string) {
   if (projectKey && pageName) {
     posthog.capture("public_page_view", { page_name: pageName });
   }
+}
+
+export function captureHomeAllJobsClick() {
+  if (!projectKey) return;
+  posthog.capture("home_all_jobs_clicked", { page_name: "home" }, { send_instantly: true });
 }
