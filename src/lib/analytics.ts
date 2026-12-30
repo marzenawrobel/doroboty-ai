@@ -33,15 +33,20 @@ if (projectKey) {
     before_send: (event) => {
       if (!event) return null;
 
+      // The SDK requires this field to route events to the project. Preserve it
+      // while stripping other properties that may contain user-entered data.
+      const requiredProperties =
+        typeof event.properties?.token === "string" ? { token: event.properties.token } : {};
+
       if (event.event === "public_page_view") {
         const pageName = event.properties?.page_name;
         if (typeof pageName !== "string") return null;
-        event.properties = { page_name: pageName };
+        event.properties = { ...requiredProperties, page_name: pageName };
         return event;
       }
 
       if (event.event === "home_all_jobs_clicked") {
-        event.properties = { page_name: "home" };
+        event.properties = { ...requiredProperties, page_name: "home" };
         return event;
       }
 
@@ -52,6 +57,7 @@ if (projectKey) {
 
       const action = event.properties?.action;
       event.properties = {
+        ...requiredProperties,
         page_name: pageName,
         interaction_type: "click",
         ...(action === "home_browse_jobs" || action === "home_all_jobs" ? { action } : {}),
