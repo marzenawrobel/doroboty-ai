@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { BrandMark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { captureHomeAllJobsClick } from "@/lib/analytics";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
 import { cn } from "@/lib/utils";
@@ -273,10 +274,10 @@ export function Shell() {
                 ) : (
                   <>
                     <Link
-                      to="/auth/sign-in?audience=candidate"
+                      to="/auth/sign-in?audience=candidate" onClick={captureHomeAllJobsClick}
                       className={cn(
                         buttonVariants({ variant: "outline", size: "lg" }),
-                        "text-sm font-medium max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
+                        "ph-no-autocapture text-sm font-medium max-sm:min-h-10 max-sm:px-[var(--gui-space-xs)] max-sm:text-sm",
                       )}
                     >
                       Wybierz osobę
