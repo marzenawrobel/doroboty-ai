@@ -83,6 +83,6 @@ export function captureHomeAllJobsClick() {
   posthog.capture(
     "home_all_jobs_clicked",
     { page_name: "home" },
-    { transport: "sendBeacon", send_instantly: true },
+    { send_instantly: true },
   );
 }
