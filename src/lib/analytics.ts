@@ -33,10 +33,14 @@ if (projectKey) {
     before_send: (event) => {
       if (!event) return null;
 
-      // The SDK requires this field to route events to the project. Preserve it
-      // while stripping other properties that may contain user-entered data.
-      const requiredProperties =
-        typeof event.properties?.token === "string" ? { token: event.properties.token } : {};
+      // Ingestion requires these fields. Preserve them while stripping other
+      // properties that may contain user-entered data.
+      const requiredProperties = {
+        ...(typeof event.properties?.token === "string" ? { token: event.properties.token } : {}),
+        ...(typeof event.properties?.distinct_id === "string"
+          ? { distinct_id: event.properties.distinct_id }
+          : {}),
+      };
 
       if (event.event === "public_page_view") {
         const pageName = event.properties?.page_name;
