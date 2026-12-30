@@ -6,6 +6,7 @@ import { JobCard } from "@/features/jobs/job-card";
 import { usePrototype } from "./store";
 import { publishedJobs } from "./model";
 import { cn } from "@/lib/utils";
+import { captureHomeAllJobsClick } from "@/lib/analytics";
 
 import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
 
@@ -106,6 +107,8 @@ export default function HomePage() {
             <Link
               className="inline-flex items-center gap-2 text-sm font-medium text-[var(--gui-link)] hover:underline"
               to="/oferty"
+              onClick={captureHomeAllJobsClick}
+              data-ph-capture-attribute-action="home_all_jobs"
             >
               Wszystkie oferty <ArrowRight className="size-4" />
             </Link>
