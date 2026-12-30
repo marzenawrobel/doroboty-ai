@@ -80,5 +80,9 @@ export function capturePublicPageView(pathname: string) {
 
 export function captureHomeAllJobsClick() {
   if (!projectKey) return;
-  posthog.capture("home_all_jobs_clicked", { page_name: "home" }, { send_instantly: true });
+  posthog.capture(
+    "home_all_jobs_clicked",
+    { page_name: "home" },
+    { transport: "sendBeacon", send_instantly: true },
+  );
 }
